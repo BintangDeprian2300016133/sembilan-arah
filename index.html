@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu — Sembilan Arah Coffee</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    /** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#1E4635',
+            'on-primary': '#FFFFFF',
+            'primary-container': '#C0ECD5',
+            'on-primary-container': '#002114',
+            'secondary': '#5C3A21',
+            'on-secondary': '#FFFFFF',
+            'secondary-container': '#FFEDE4',
+            'on-secondary-container': '#2F1502',
+            'surface': '#FFFFFF',
+            'on-surface': '#1E1B16',
+            'on-surface-variant': '#625E57',
+            'surface-container': '#F4EDE4',
+            'surface-container-low': '#F7F0E7',
+            'surface-container-high': '#E8E1D9',
+            'surface-summary': '#F9F9F9',
+            'outline': '#CCC6BD',
+            'outline-variant': '#E8E1D9',
+            'whatsapp': '#167A40',
+            'on-whatsapp': '#FFFFFF',
+            'error': '#BA1A1A',
+            'on-error': '#FFFFFF',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '48px',
+            'page-margin': '48px',
+          },
+          fontFamily: {
+            'display': ['"Radio Canada Big"', 'sans-serif'],
+            'headline': ['"Radio Canada Big"', 'sans-serif'],
+            'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"Spline Sans Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '1px', fontWeight: '800' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '0.5px', fontWeight: '800' }],
+            'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '0.5px', fontWeight: '700' }],
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+            'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+            'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '250ms',
+            'surface-exit': '150ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Google Fonts & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Radio+Canada+Big:wght@700;800&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+
+  <!-- Lightweight Animation Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <!-- 1. Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-surface/95 backdrop-blur-sm border-b border-outline-variant">
+      <div class="w-full mx-auto px-gutter-lg lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+
+        <!-- Left: Minimalist Compass-Star Logo + Stacked Brand Name -->
+        <a href="#top" class="flex items-center gap-gutter-sm shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="text-primary shrink-0 transition-transform duration-300 group-hover:rotate-45">
+            <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-width="1.5"></circle>
+            <path d="M18 4L20.4 15.6L32 18L20.4 20.4L18 32L15.6 20.4L4 18L15.6 15.6L18 4Z" fill="currentColor"></path>
+            <path d="M9.2 9.2L16.3 14.8L18 18L14.8 16.3L9.2 9.2Z" fill="currentColor" opacity="0.45"></path>
+            <path d="M26.8 9.2L21.2 16.3L18 18L19.7 14.8L26.8 9.2Z" fill="currentColor" opacity="0.45"></path>
+            <path d="M26.8 26.8L19.7 21.2L18 18L21.2 19.7L26.8 26.8Z" fill="currentColor" opacity="0.45"></path>
+            <path d="M9.2 26.8L14.8 19.7L18 18L16.3 21.2L9.2 26.8Z" fill="currentColor" opacity="0.45"></path>
+            <circle cx="18" cy="18" r="2.2" fill="#FFFFFF"></circle>
+          </svg>
+          <div class="flex flex-col leading-none">
+            <span class="font-headline text-label-md text-primary tracking-wider uppercase">SEMBILAN ARAH</span>
+            <span class="font-headline text-label-sm text-on-surface tracking-widest uppercase mt-gutter-xs">COFFEE</span>
+          </div>
+        </a>
+
+        <!-- Center: Horizontal Navigation Links -->
+        <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-gutter-lg xl:gap-gutter-xl h-full">
+          <a href="#tentang" data-nav-link="tentang" class="nav-link h-full inline-flex items-center border-b-2 border-transparent text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-i18n="navAbout">Tentang</span>
+          </a>
+          <a href="#menu" data-nav-link="menu" aria-current="page" class="nav-link h-full inline-flex items-center border-b-2 border-primary text-primary">
+            <span class="font-label text-label-lg" data-i18n="navMenu">Menu</span>
+          </a>
+          <a href="#toko" data-nav-link="toko" class="nav-link h-full inline-flex items-center border-b-2 border-transparent text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-i18n="navStore">Toko</span>
+          </a>
+          <a href="#kolaborasi" data-nav-link="kolaborasi" class="nav-link h-full inline-flex items-center border-b-2 border-transparent text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-i18n="navCollab">Kolaborasi</span>
+          </a>
+          <a href="#berita" data-nav-link="berita" class="nav-link h-full inline-flex items-center border-b-2 border-transparent text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-i18n="navNews">Berita</span>
+          </a>
+          <a href="#kontak" data-nav-link="kontak" class="nav-link h-full inline-flex items-center border-b-2 border-transparent text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-i18n="navContact">Kontak</span>
+          </a>
+        </nav>
+
+        <!-- Right: Language Switcher, Download App Pill Button, Shopping Bag with Badge -->
+        <div class="flex items-center gap-gutter-sm sm:gap-gutter-md shrink-0">
+          <div class="flex items-center gap-gutter-xs font-label text-label-md" role="group" aria-label="Pilih bahasa">
+            <button type="button" data-lang="id" class="lang-btn text-primary font-bold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm px-gutter-xs py-0.5">
+              ID
+            </button>
+            <span class="text-outline" aria-hidden="true">|</span>
+            <button type="button" data-lang="en" class="lang-btn text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm px-gutter-xs py-0.5">
+              EN
+            </button>
+          </div>
+
+          <button id="download-app-btn" type="button" class="ripple-host hidden sm:inline-flex items-center justify-center rounded-full bg-surface text-primary border border-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 whitespace-nowrap">
+            <span data-i18n="downloadApp">Download App</span>
+          </button>
+
+          <!-- Shopping Bag Button + Badge -->
+          <div class="relative inline-flex items-center">
+            <button id="cart-open-btn" type="button" aria-label="Tas belanja" class="ripple-host relative inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shopping_bag</span>
+            </button>
+            <span id="cart-badge" aria-hidden="true" class="pointer-events-none absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-[20px] h-5 px-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">
+              0
+            </span>
+          </div>
+
+          <!-- Mobile Menu Toggle -->
+          <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Mobile Dropdown Nav -->
+      <div id="mobile-nav" class="hidden lg:hidden border-t border-outline-variant bg-surface px-gutter-lg py-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="#tentang" data-nav-link="tentang" class="nav-link py-gutter-xs font-label text-label-lg text-on-surface-variant">Tentang</a>
+          <a href="#menu" data-nav-link="menu" class="nav-link py-gutter-xs font-label text-label-lg text-primary font-bold">Menu</a>
+          <a href="#toko" data-nav-link="toko" class="nav-link py-gutter-xs font-label text-label-lg text-on-surface-variant">Toko</a>
+          <a href="#kolaborasi" data-nav-link="kolaborasi" class="nav-link py-gutter-xs font-label text-label-lg text-on-surface-variant">Kolaborasi</a>
+          <a href="#berita" data-nav-link="berita" class="nav-link py-gutter-xs font-label text-label-lg text-on-surface-variant">Berita</a>
+          <a href="#kontak" data-nav-link="kontak" class="nav-link py-gutter-xs font-label text-label-lg text-on-surface-variant">Kontak</a>
+          <button id="mobile-download-app-btn" type="button" class="mt-gutter-xs inline-flex items-center justify-center rounded-full bg-surface text-primary border border-primary px-gutter-lg py-gutter-sm font-label text-label-lg">
+            Download App
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 w-full px-gutter-lg lg:px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- 2. Hero Banner & Service Selector -->
+      <section aria-label="Menu promosi dan pilihan layanan" class="flex flex-col items-center gap-gutter-lg">
+
+        <!-- Wide 16px-rounded Hero Banner -->
+        <div class="hero-banner relative w-full h-56 sm:h-64 md:h-72 rounded-lg overflow-hidden bg-gradient-to-br from-[#2F1502] via-[#1E4635] to-[#1E1B16]">
+          <img
+            src="https://lh3.googleusercontent.com/aida/ALJJyrAy6IeUzgd1RA3cQklFXPCXBNZKj-KsBk4mvW0RVCPCrP_B6cuws-eP0BVZp__2qnqHPhEN9HcN97LiAA-U9gvw8CFCFCa3-_2QN9ochHRfGAI8-VYpFVw22Wz0R61ePLvqU2N0U6lxi4fGgZlG3tzN0lUdjoSfUYrSMcAxf8Rd4dJWgv-LiUWkTnoOOKdhxQS1CLVl2O98b6wBB6idbJet35eHA0UxN7rvzD57sa71EnSkE8dVj5wJLyg"
+            alt="Flat-lay es kopi dan pastri di atas meja netral Sembilan Arah Coffee"
+            onerror="this.style.display='none'"
+            class="w-full h-full object-cover object-center"
+          >
+          <div class="absolute inset-0 bg-on-surface/45 flex flex-col items-center justify-center px-gutter-lg gap-gutter-sm">
+            <h1 id="hero-title" class="font-display text-display-lg-mobile md:text-display-lg text-on-primary tracking-wider uppercase text-center drop-shadow-sm">
+              OUR MENU
+            </h1>
+            <p id="hero-subtitle" class="font-body text-body-md md:text-body-lg text-on-primary/90 text-center max-w-xl">
+              Racikan kopi spesialti Nusantara dengan keseimbangan rasa dan kehangatan.
+            </p>
+          </div>
+        </div>
+
+        <!-- Centered Pill-Shaped Dashed Service Selector -->
+        <div class="inline-flex flex-wrap items-center justify-center gap-gutter-sm rounded-full border border-dashed border-outline bg-surface px-gutter-lg py-gutter-sm">
+          <span class="font-label text-label-md text-on-surface-variant tracking-wide uppercase mr-gutter-xs" data-i18n="servicePrefix">
+            TYPE OF SERVICES AVAILABLE:
+          </span>
+          <div role="tablist" aria-label="Type of services available" class="flex flex-wrap items-center justify-center gap-gutter-xs">
+            <button role="tab" id="tab-pickup" aria-selected="true" aria-controls="panel-menu" tabindex="0" data-service-tab="Pick-up" class="service-tab ripple-host rounded-full bg-primary text-on-primary px-gutter-md py-gutter-xs font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              Pick-up
+            </button>
+            <button role="tab" id="tab-delivery" aria-selected="false" aria-controls="panel-menu" tabindex="-1" data-service-tab="Delivery" class="service-tab ripple-host rounded-full bg-surface text-on-surface px-gutter-md py-gutter-xs font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              Delivery
+            </button>
+            <button role="tab" id="tab-catering" aria-selected="false" aria-controls="panel-menu" tabindex="-1" data-service-tab="Coffee Catering" class="service-tab ripple-host rounded-full bg-surface text-on-surface px-gutter-md py-gutter-xs font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              Coffee Catering
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- 3. Main Catalog Split Layout (25% Sidebar / 75% Content Area) -->
+      <section aria-label="Katalog menu minuman" class="grid grid-cols-1 lg:grid-cols-4 gap-gutter-xl items-start pt-gutter-sm pb-section">
+
+        <!-- Left Sidebar (25% width on lg, horizontal pill bar on mobile) -->
+        <aside aria-label="Kategori menu" class="lg:col-span-1 lg:sticky lg:top-28">
+          <!-- Mobile Category Pills -->
+          <div id="mobile-category-list" class="flex lg:hidden items-center gap-gutter-sm overflow-x-auto no-scrollbar pb-gutter-xs">
+            <!-- Populated by JS -->
+          </div>
+          <!-- Desktop Vertical Category List -->
+          <ul id="desktop-category-list" class="hidden lg:flex flex-col gap-gutter-xs border-l border-outline-variant pl-gutter-md">
+            <!-- Populated by JS -->
+          </ul>
+        </aside>
+
+        <!-- Right Content Area (75% width = 3 of 4 cols on lg) -->
+        <div id="panel-menu" role="tabpanel" aria-labelledby="tab-pickup" class="lg:col-span-3 flex flex-col gap-gutter-lg">
+          <div class="border-b border-outline-variant pb-gutter-sm flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+            <div>
+              <h2 id="section-heading" class="font-headline text-headline-lg text-on-surface uppercase tracking-wide">
+                AMERICANO SERIES
+              </h2>
+              <p id="section-count" class="font-body text-body-md text-on-surface-variant mt-0.5">
+                4 menu tersedia
+              </p>
+            </div>
+            <!-- Minimal Search Filter -->
+            <div class="relative w-full sm:w-64">
+              <span class="material-symbols-outlined text-title-lg text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input
+                id="menu-search"
+                type="search"
+                placeholder="Cari menu..."
+                aria-label="Cari menu"
+                class="w-full rounded-full border border-outline bg-surface pl-10 pr-4 py-1.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+              >
+            </div>
+          </div>
+
+          <!-- 2-Column Grid of Horizontal Product Cards -->
+          <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-gutter-xl gap-y-gutter-lg items-stretch">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="border-t border-outline-variant bg-surface">
+      <div class="w-full px-gutter-lg lg:px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-body-md text-on-surface-variant">
+        <span>© 2026 Sembilan Arah Coffee • Outlet Yogyakarta</span>
+        <span class="font-mono text-mono-md text-on-surface-variant">Buka Setiap Hari 07:00 – 22:00 WIB</span>
+      </div>
+    </footer>
+
+    <!-- 4. Floating Circular Green WhatsApp Customer Service Button -->
+    <button
+      id="whatsapp-fab"
+      type="button"
+      aria-label="Hubungi Layanan Pelanggan via WhatsApp"
+      class="ripple-host fixed bottom-gutter-lg right-gutter-lg lg:bottom-gutter-xl lg:right-gutter-xl z-40 w-14 h-14 rounded-full bg-whatsapp text-on-whatsapp shadow-[0_8px_24px_rgba(30,70,53,0.24)] flex items-center justify-center transition-transform duration-state-change ease-state-change hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+    >
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12.031 2C6.508 2 2.025 6.483 2.025 12.006C2.025 13.77 2.486 15.492 3.362 17.01L2 22L7.108 20.66C8.573 21.46 10.282 21.884 12.031 21.884C17.554 21.884 22.037 17.401 22.037 11.878C22.037 6.355 17.554 2 12.031 2ZM17.857 16.125C17.611 16.817 16.434 17.392 15.862 17.479C15.347 17.557 14.682 17.59 13.958 17.358C13.519 17.218 12.957 17.028 12.238 16.718C9.222 15.415 7.253 12.378 7.102 12.177C6.952 11.976 5.876 10.546 5.876 9.067C5.876 7.588 6.653 6.86 6.929 6.558C7.205 6.257 7.531 6.182 7.732 6.182C7.933 6.182 8.133 6.184 8.309 6.192C8.494 6.2 8.742 6.121 8.986 6.708C9.237 7.31 9.84 8.79 9.915 8.941C9.99 9.092 10.04 9.268 9.94 9.469C9.84 9.67 9.79 9.795 9.639 9.971C9.488 10.147 9.322 10.364 9.187 10.5C9.036 10.651 8.879 10.815 9.055 11.116C9.231 11.418 9.837 12.408 10.735 13.208C11.889 14.236 12.862 14.555 13.163 14.706C13.464 14.857 13.64 14.832 13.816 14.631C13.992 14.43 14.57 13.751 14.771 13.45C14.972 13.149 15.173 13.199 15.449 13.3C15.725 13.4 17.207 14.129 17.508 14.28C17.809 14.431 18.01 14.506 18.085 14.631C18.16 14.756 18.16 15.433 17.857 16.125Z"></path>
+      </svg>
+    </button>
+
+  </div>
+
+  <!-- 5. Product Customization Modal -->
+  <div id="product-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-gutter-md sm:p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
+    <div id="product-modal-backdrop" class="fixed inset-0 bg-on-surface/50 backdrop-blur-[2px] opacity-0"></div>
+
+    <div id="product-modal-panel" class="relative w-full max-w-lg max-h-[90vh] overflow-y-auto overscroll-contain rounded-lg bg-surface border border-outline-variant shadow-2xl flex flex-col opacity-0">
+      <button id="close-modal-btn" type="button" aria-label="Tutup modal kustomisasi" class="ripple-host absolute top-gutter-md right-gutter-md z-10 inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface text-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+
+      <!-- Top Section: Horizontal Product Header -->
+      <div class="p-gutter-lg border-b border-outline-variant flex items-start gap-gutter-md pr-section">
+        <div class="w-28 h-28 shrink-0 rounded-md bg-surface-container overflow-hidden flex items-center justify-center">
+          <img id="modal-product-img" src="" alt="" class="w-full h-full object-cover">
+        </div>
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+          <h2 id="modal-product-title" class="font-headline text-headline-md text-on-surface">
+            Iced Manuka Americano
+          </h2>
+          <p id="modal-product-price" class="font-title text-title-md text-secondary tabular-nums">
+            Rp 29.000
+          </p>
+          <p id="modal-product-desc" class="font-body text-body-md text-on-surface-variant text-pretty">
+            Americano dengan madu Manuka yang pas untuk jadi energy booster.
+          </p>
+        </div>
+      </div>
+
+      <!-- Middle Customization Options -->
+      <div class="p-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- 1. Ukuran Gelas -->
+        <fieldset id="fieldset-size" class="flex flex-col gap-gutter-sm">
+          <legend class="font-label text-label-lg text-on-surface mb-gutter-xs" data-i18n="sizeLabel">
+            Ukuran Gelas
+          </legend>
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="radiogroup" aria-label="Ukuran Gelas">
+            <button type="button" role="radio" aria-checked="true" data-group="size" data-value="Regular" data-extra="0" class="option-pill ripple-host rounded-full bg-primary text-on-primary border border-primary px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              Regular
+            </button>
+            <button type="button" role="radio" aria-checked="false" data-group="size" data-value="Large" data-extra="5000" class="option-pill ripple-host rounded-full bg-surface text-on-surface border border-outline px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              Large (+Rp 5.000)
+            </button>
+          </div>
+        </fieldset>
+
+        <!-- 2. Tingkat Gula -->
+        <fieldset id="fieldset-sugar" class="flex flex-col gap-gutter-sm">
+          <legend class="font-label text-label-lg text-on-surface mb-gutter-xs" data-i18n="sugarLabel">
+            Tingkat Gula (Sugar Level)
+          </legend>
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="radiogroup" aria-label="Tingkat Gula">
+            <button type="button" role="radio" aria-checked="true" data-group="sugar" data-value="Normal Sugar" class="option-pill ripple-host rounded-full bg-primary text-on-primary border border-primary px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              Normal Sugar
+            </button>
+            <button type="button" role="radio" aria-checked="false" data-group="sugar" data-value="Less Sugar" class="option-pill ripple-host rounded-full bg-surface text-on-surface border border-outline px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              Less Sugar
+            </button>
+            <button type="button" role="radio" aria-checked="false" data-group="sugar" data-value="No Sugar" class="option-pill ripple-host rounded-full bg-surface text-on-surface border border-outline px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              No Sugar
+            </button>
+          </div>
+        </fieldset>
+
+        <!-- 3. Tingkat Es -->
+        <fieldset id="fieldset-ice" class="flex flex-col gap-gutter-sm">
+          <legend class="font-label text-label-lg text-on-surface mb-gutter-xs" data-i18n="iceLabel">
+            Tingkat Es (Ice Level)
+          </legend>
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="radiogroup" aria-label="Tingkat Es">
+            <button type="button" role="radio" aria-checked="true" data-group="ice" data-value="Normal Ice" class="option-pill ripple-host rounded-full bg-primary text-on-primary border border-primary px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              Normal Ice
+            </button>
+            <button type="button" role="radio" aria-checked="false" data-group="ice" data-value="Less Ice" class="option-pill ripple-host rounded-full bg-surface text-on-surface border border-outline px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              Less Ice
+            </button>
+            <button type="button" role="radio" aria-checked="false" data-group="ice" data-value="No Ice" class="option-pill ripple-host rounded-full bg-surface text-on-surface border border-outline px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              No Ice
+            </button>
+          </div>
+        </fieldset>
+
+        <!-- 4. Catatan Tambahan -->
+        <div class="flex flex-col gap-gutter-sm">
+          <label for="order-notes" class="font-label text-label-lg text-on-surface" data-i18n="notesLabel">
+            Catatan Tambahan
+          </label>
+          <input id="order-notes" type="text" placeholder="Contoh: Pisahkan es batu..." class="w-full rounded-DEFAULT border border-outline bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+        </div>
+
+      </div>
+
+      <!-- Bottom Sticky Action Bar -->
+      <div class="sticky bottom-0 bg-surface border-t border-outline-variant px-gutter-lg py-gutter-md flex items-center gap-gutter-md">
+        <!-- Quantity Stepper -->
+        <div class="inline-flex items-center rounded-full border border-outline bg-surface px-gutter-xs py-gutter-xs gap-gutter-xs shrink-0">
+          <button id="modal-qty-minus" type="button" aria-label="Kurangi jumlah" class="ripple-host w-8 h-8 rounded-full inline-flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+          </button>
+          <span id="modal-qty-value" class="w-8 text-center font-title text-title-md text-on-surface tabular-nums">
+            1
+          </span>
+          <button id="modal-qty-plus" type="button" aria-label="Tambah jumlah" class="ripple-host w-8 h-8 rounded-full inline-flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          </button>
+        </div>
+
+        <!-- Full-width Deep Forest Green Primary Button -->
+        <button id="add-to-cart-btn" type="button" class="ripple-host flex-1 inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-sm min-h-[44px] font-label text-label-lg tabular-nums transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span id="add-to-cart-label">Tambah ke Keranjang • Rp 29.000</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Slide-over Cart Drawer -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div id="cart-drawer-backdrop" class="fixed inset-0 bg-on-surface/50 backdrop-blur-[2px] opacity-0"></div>
+
+    <aside id="cart-drawer-panel" class="relative w-full max-w-md h-full bg-surface shadow-2xl border-l border-outline-variant flex flex-col translate-x-full">
+      <!-- Top Header -->
+      <div class="px-gutter-lg pt-gutter-lg pb-gutter-md border-b border-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h2 id="drawer-title" class="font-headline text-headline-md text-on-surface" data-i18n="cartTitle">
+            Keranjang Pesanan
+          </h2>
+          <button id="close-cart-btn" type="button" aria-label="Tutup keranjang" class="ripple-host inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface text-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Active Service Badge with "Ubah" Link -->
+        <div class="flex items-center justify-between gap-gutter-sm rounded-DEFAULT bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm">
+          <div class="flex items-center gap-gutter-xs min-w-0">
+            <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">storefront</span>
+            <span id="cart-service-label" class="font-label text-label-md text-on-surface truncate">
+              Layanan: Pick-up • Outlet Yogyakarta
+            </span>
+          </div>
+          <button id="change-service-btn" type="button" class="shrink-0 font-label text-label-md text-primary underline underline-offset-2 hover:text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+            Ubah
+          </button>
+        </div>
+      </div>
+
+      <!-- Middle Item List (Scrollable) -->
+      <div id="cart-items-container" class="flex-1 overflow-y-auto overscroll-contain px-gutter-lg py-gutter-md flex flex-col divide-y divide-outline-variant">
+        <!-- Populated dynamically by app.js -->
+      </div>
+
+      <!-- Bottom Summary & Action Buttons -->
+      <div id="cart-footer" class="px-gutter-lg py-gutter-lg border-t border-outline-variant bg-surface flex flex-col gap-gutter-md">
+        <div class="rounded-md bg-surface-summary border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span id="subtotal-label" class="font-body text-body-md text-on-surface-variant">
+              Subtotal (0 item)
+            </span>
+            <span id="subtotal-value" class="font-body text-body-md text-on-surface tabular-nums">
+              Rp 0
+            </span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-md text-on-surface-variant" data-i18n="serviceFee">
+              Biaya Layanan
+            </span>
+            <span id="service-fee-value" class="font-body text-body-md text-on-surface tabular-nums">
+              Rp 0
+            </span>
+          </div>
+          <div class="border-t border-outline-variant pt-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span class="font-title text-title-md text-on-surface" data-i18n="totalPayment">
+              Total Pembayaran
+            </span>
+            <span id="total-value" class="font-title text-title-md text-secondary tabular-nums">
+              Rp 0
+            </span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <button id="confirm-order-btn" type="button" class="ripple-host click-ripple--light w-full inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-sm min-h-[44px] font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed">
+            <span data-i18n="confirmOrder">Konfirmasi Pesanan</span>
+          </button>
+
+          <button id="whatsapp-order-btn" type="button" class="ripple-host w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-surface text-primary border border-primary px-gutter-lg py-gutter-sm min-h-[44px] font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12.031 2C6.508 2 2.025 6.483 2.025 12.006C2.025 13.77 2.486 15.492 3.362 17.01L2 22L7.108 20.66C8.573 21.46 10.282 21.884 12.031 21.884C17.554 21.884 22.037 17.401 22.037 11.878C22.037 6.355 17.554 2 12.031 2ZM17.857 16.125C17.611 16.817 16.434 17.392 15.862 17.479C15.347 17.557 14.682 17.59 13.958 17.358C13.519 17.218 12.957 17.028 12.238 16.718C9.222 15.415 7.253 12.378 7.102 12.177C6.952 11.976 5.876 10.546 5.876 9.067C5.876 7.588 6.653 6.86 6.929 6.558C7.205 6.257 7.531 6.182 7.732 6.182C7.933 6.182 8.133 6.184 8.309 6.192C8.494 6.2 8.742 6.121 8.986 6.708C9.237 7.31 9.84 8.79 9.915 8.941C9.99 9.092 10.04 9.268 9.94 9.469C9.84 9.67 9.79 9.795 9.639 9.971C9.488 10.147 9.322 10.364 9.187 10.5C9.036 10.651 8.879 10.815 9.055 11.116C9.231 11.418 9.837 12.408 10.735 13.208C11.889 14.236 12.862 14.555 13.163 14.706C13.464 14.857 13.64 14.832 13.816 14.631C13.992 14.43 14.57 13.751 14.771 13.45C14.972 13.149 15.173 13.199 15.449 13.3C15.725 13.4 17.207 14.129 17.508 14.28C17.809 14.431 18.01 14.506 18.085 14.631C18.16 14.756 18.16 15.433 17.857 16.125Z"></path>
+            </svg>
+            <span data-i18n="askWhatsapp">Tanya Admin via WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 7. Download App / Order Confirmation Info Modal -->
+  <div id="info-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+    <div id="info-modal-backdrop" class="fixed inset-0 bg-on-surface/50 backdrop-blur-[2px] opacity-0"></div>
+    <div id="info-modal-panel" class="relative w-full max-w-sm rounded-lg bg-surface border border-outline-variant p-gutter-lg shadow-2xl flex flex-col items-center text-center gap-gutter-md opacity-0">
+      <button id="close-info-modal-btn" type="button" aria-label="Tutup" class="absolute top-3 right-3 w-8 h-8 rounded-full inline-flex items-center justify-center text-on-surface-variant hover:bg-surface-container">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+      <div id="info-modal-icon" class="w-14 h-14 rounded-full bg-primary-container text-primary flex items-center justify-center">
+        <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">check_circle</span>
+      </div>
+      <h3 id="info-modal-title" class="font-headline text-headline-md text-on-surface">Pesanan Dikonfirmasi!</h3>
+      <p id="info-modal-body" class="font-body text-body-md text-on-surface-variant"></p>
+      <div id="info-modal-code" class="hidden font-mono text-mono-md bg-surface-container px-gutter-md py-gutter-xs rounded-full text-primary"></div>
+      <button id="info-modal-ok-btn" type="button" class="ripple-host w-full rounded-full bg-primary text-on-primary py-gutter-sm font-label text-label-lg hover:bg-on-primary-container transition-colors">
+        Oke, Mengerti
+      </button>
+    </div>
+  </div>
+
+  <!-- 8. Toast Notification Container -->
+  <div id="toast-container" aria-live="polite" class="fixed bottom-gutter-lg left-1/2 -translate-x-1/2 z-[60] flex flex-col items-center gap-gutter-xs pointer-events-none"></div>
+
+</body>
+</html>
