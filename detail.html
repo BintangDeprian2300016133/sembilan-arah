@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Menu &amp; Video Pembuatan — Sembilan Arah Coffee</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    /** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#1E4635',
+            'on-primary': '#FFFFFF',
+            'primary-container': '#C0ECD5',
+            'on-primary-container': '#002114',
+            'secondary': '#5C3A21',
+            'on-secondary': '#FFFFFF',
+            'secondary-container': '#FFEDE4',
+            'on-secondary-container': '#2F1502',
+            'surface': '#FFFFFF',
+            'on-surface': '#1E1B16',
+            'on-surface-variant': '#625E57',
+            'surface-container': '#F4EDE4',
+            'surface-container-low': '#F7F0E7',
+            'surface-container-high': '#E8E1D9',
+            'surface-summary': '#F9F9F9',
+            'outline': '#CCC6BD',
+            'outline-variant': '#E8E1D9',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '48px',
+            'page-margin': '48px',
+          },
+          fontFamily: {
+            'display': ['"Radio Canada Big"', 'sans-serif'],
+            'headline': ['"Radio Canada Big"', 'sans-serif'],
+            'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"Spline Sans Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '1px', fontWeight: '800' }],
+            'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '0.5px', fontWeight: '800' }],
+            'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0.25px', fontWeight: '800' }],
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+            'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+            'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Google Fonts & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Radio+Canada+Big:wght@700;800&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
+  <script src="./menu-data.js" defer></script>
+  <script src="./detail.js" defer></script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <!-- 1. Sticky Top Header with Centered Logo & Back to Menu -->
+    <header class="sticky top-0 z-40 bg-surface/95 backdrop-blur-sm border-b border-outline-variant">
+      <div class="w-full max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin py-3 grid grid-cols-3 items-center gap-gutter-md">
+
+        <!-- Left: Back Pill -->
+        <div class="flex items-center justify-start min-w-0">
+          <a id="back-to-menu-link" href="./index.html" class="ripple-host inline-flex items-center gap-1.5 rounded-full bg-surface-container-low border border-outline-variant hover:border-primary hover:bg-surface-container px-gutter-md py-2 font-label text-label-lg text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-i18n="backToMenu">Kembali ke Menu</span>
+          </a>
+        </div>
+
+        <!-- Center: Logo + SEMBILAN ARAH COFFEE -->
+        <div class="flex items-center justify-center">
+          <a href="./index.html" aria-label="Sembilan Arah Coffee" class="flex items-center gap-gutter-sm shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="text-primary shrink-0 transition-transform duration-300 group-hover:rotate-45">
+              <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-width="1.5"></circle>
+              <path d="M18 4L20.4 15.6L32 18L20.4 20.4L18 32L15.6 20.4L4 18L15.6 15.6L18 4Z" fill="currentColor"></path>
+              <path d="M9.2 9.2L16.3 14.8L18 18L14.8 16.3L9.2 9.2Z" fill="currentColor" opacity="0.45"></path>
+              <path d="M26.8 9.2L21.2 16.3L18 18L19.7 14.8L26.8 9.2Z" fill="currentColor" opacity="0.45"></path>
+              <path d="M26.8 26.8L19.7 21.2L18 18L21.2 19.7L26.8 26.8Z" fill="currentColor" opacity="0.45"></path>
+              <path d="M9.2 26.8L14.8 19.7L18 18L16.3 21.2L9.2 26.8Z" fill="currentColor" opacity="0.45"></path>
+              <circle cx="18" cy="18" r="2.2" fill="#FFFFFF"></circle>
+            </svg>
+            <div class="flex flex-col leading-none">
+              <span class="font-headline text-label-md text-primary tracking-wider uppercase">SEMBILAN ARAH</span>
+              <span class="font-headline text-label-sm text-on-surface tracking-widest uppercase mt-gutter-xs">COFFEE</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Right: Language Switcher -->
+        <div class="flex items-center justify-end gap-gutter-xs font-label text-label-md shrink-0" role="group" aria-label="Pilih bahasa">
+          <button type="button" data-lang="id" class="lang-btn text-primary font-bold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm px-gutter-xs py-0.5">
+            ID
+          </button>
+          <span class="text-outline" aria-hidden="true">|</span>
+          <button type="button" data-lang="en" class="lang-btn text-on-surface-variant hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm px-gutter-xs py-0.5">
+            EN
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- 2. Main Widescreen Landscape Showcase -->
+    <main class="flex-1 w-full max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- Landscape Split Section: Left = 16:9 Brewing Video + Steps, Right = Coffee Details & Description -->
+      <section aria-label="Detail kopi dan video proses pembuatan" class="landscape-detail-grid grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg xl:gap-gutter-xl items-start">
+
+        <!-- Left Stage (7/12 on lg, 8/12 on xl): Landscape 16:9 Video Player + Crafting Steps -->
+        <div class="landscape-video-col lg:col-span-7 xl:col-span-8 flex flex-col gap-gutter-md">
+
+          <!-- Landscape Video Card -->
+          <div class="detail-reveal rounded-lg overflow-hidden border border-outline-variant bg-[#1E1B16] shadow-[0_12px_36px_rgba(30,27,22,0.12)]">
+            <!-- Top Bar inside Video Frame -->
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-md py-2.5 bg-[#1E1B16] text-on-primary border-b border-white/10">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="inline-flex h-2.5 w-2.5 rounded-full bg-primary-container animate-pulse shrink-0" aria-hidden="true"></span>
+                <span class="font-label text-label-sm tracking-wider uppercase text-primary-container" data-i18n="videoBadge">
+                  VIDEO PROSES PEMBUATAN
+                </span>
+                <span class="text-white/30" aria-hidden="true">•</span>
+                <span id="video-brew-title" class="font-body text-label-md text-white/90 truncate">
+                  Double Espresso over Ice
+                </span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="hidden sm:inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 font-mono text-label-sm text-white/80">
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">crop_landscape</span>
+                  <span data-i18n="landscapeTag">16:9 LANDSCAPE</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- 16:9 Landscape Video Viewport -->
+            <div id="video-stage" class="relative w-full aspect-video bg-[#12100D] overflow-hidden">
+              <!-- Populated with native HTML5 <video> (or YouTube iframe) by detail.js -->
+            </div>
+
+            <!-- Quick Landscape Video Controls Strip -->
+            <div id="video-toolbar" class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-md py-2.5 bg-[#26221C] text-white/90">
+              <div class="flex items-center gap-gutter-sm">
+                <button id="btn-replay-video" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white/20 px-3 py-1.5 font-label text-label-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">replay</span>
+                  <span data-i18n="replayHint">Putar Ulang</span>
+                </button>
+                <button id="btn-mute-video" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white/20 px-3 py-1.5 font-label text-label-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container">
+                  <span id="mute-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">volume_off</span>
+                  <span id="mute-label" data-i18n="unmuteHint">Aktifkan Suara</span>
+                </button>
+              </div>
+              <button id="btn-fullscreen-video" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-primary hover:bg-on-primary-container text-on-primary px-3.5 py-1.5 font-label text-label-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">fullscreen</span>
+                <span data-i18n="fullscreenHint">Layar Penuh</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Horizontal 3-Column Crafting Steps Strip (Landscape-optimized) -->
+          <div class="detail-reveal rounded-lg border border-outline-variant bg-surface-container-low p-gutter-md sm:p-gutter-lg">
+            <div class="flex items-center gap-2 mb-gutter-md">
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">coffee_maker</span>
+              <h2 class="font-headline text-title-lg text-on-surface uppercase tracking-wide" data-i18n="stepsHeading">
+                Tahapan Proses Pembuatan
+              </h2>
+            </div>
+            <ol id="brewing-steps-list" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <!-- Populated by detail.js -->
+            </ol>
+          </div>
+
+        </div>
+
+        <!-- Right Panel (5/12 on lg, 4/12 on xl): Coffee Detail & Description -->
+        <aside class="landscape-info-col lg:col-span-5 xl:col-span-4 flex flex-col gap-gutter-md">
+          <article class="detail-reveal rounded-lg border border-outline-variant bg-surface p-gutter-lg flex flex-col gap-gutter-md shadow-xs">
+
+            <!-- Product Identity Header -->
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-24 h-24 shrink-0 rounded-md bg-surface-container overflow-hidden border border-outline-variant/60">
+                <img id="detail-img" src="" alt="" class="w-full h-full object-cover">
+              </div>
+              <div class="flex-1 min-w-0 flex flex-col gap-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span id="detail-category-badge" class="inline-flex items-center rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-sm uppercase tracking-wider">
+                    AMERICANO SERIES
+                  </span>
+                  <span id="detail-temp-badge" class="inline-flex items-center rounded-full bg-surface-container text-secondary px-2.5 py-0.5 font-label text-label-sm">
+                    Dingin / Iced
+                  </span>
+                </div>
+                <h1 id="detail-title" class="font-display text-headline-lg text-on-surface mt-1">
+                  Iced Americano
+                </h1>
+                <p id="detail-price" class="font-title text-headline-md text-secondary tabular-nums">
+                  Rp 23.000
+                </p>
+              </div>
+            </div>
+
+            <hr class="border-outline-variant">
+
+            <!-- Full Description -->
+            <div class="flex flex-col gap-2">
+              <h2 class="font-label text-label-md uppercase tracking-wider text-primary" data-i18n="descriptionHeading">
+                Deskripsi Menu
+              </h2>
+              <p id="detail-short-desc" class="font-title text-body-lg font-medium text-on-surface text-pretty">
+                <!-- Populated by detail.js -->
+              </p>
+              <p id="detail-long-desc" class="font-body text-body-md text-on-surface-variant text-pretty leading-relaxed">
+                <!-- Populated by detail.js -->
+              </p>
+            </div>
+
+            <!-- Tasting Notes -->
+            <div class="flex flex-col gap-2">
+              <h2 class="font-label text-label-md uppercase tracking-wider text-primary" data-i18n="tastingNotesHeading">
+                Profil Rasa
+              </h2>
+              <div id="detail-tasting-notes" class="flex flex-wrap gap-2">
+                <!-- Populated by detail.js -->
+              </div>
+            </div>
+
+            <!-- 2x2 Coffee Specs Grid -->
+            <dl class="grid grid-cols-2 gap-gutter-sm pt-1">
+              <div class="rounded-md bg-surface-container-low border border-outline-variant/60 p-3">
+                <dt class="font-label text-label-sm text-on-surface-variant uppercase tracking-wide" data-i18n="specMethod">
+                  Metode Pembuatan
+                </dt>
+                <dd id="spec-method" class="font-title text-body-md font-semibold text-on-surface mt-1">
+                  Double Espresso
+                </dd>
+              </div>
+              <div class="rounded-md bg-surface-container-low border border-outline-variant/60 p-3">
+                <dt class="font-label text-label-sm text-on-surface-variant uppercase tracking-wide" data-i18n="specServing">
+                  Penyajian
+                </dt>
+                <dd id="spec-serving" class="font-title text-body-md font-semibold text-on-surface mt-1">
+                  Dingin / Iced
+                </dd>
+              </div>
+              <div class="rounded-md bg-surface-container-low border border-outline-variant/60 p-3">
+                <dt class="font-label text-label-sm text-on-surface-variant uppercase tracking-wide" data-i18n="specOrigin">
+                  Komposisi / Asal Biji
+                </dt>
+                <dd id="spec-origin" class="font-title text-body-md font-semibold text-on-surface mt-1">
+                  Arabika Gayo &amp; Toraja
+                </dd>
+              </div>
+              <div class="rounded-md bg-surface-container-low border border-outline-variant/60 p-3">
+                <dt class="font-label text-label-sm text-on-surface-variant uppercase tracking-wide" data-i18n="specDuration">
+                  Durasi Video
+                </dt>
+                <dd id="spec-duration" class="font-mono text-mono-md font-semibold text-primary mt-1">
+                  HD 16:9
+                </dd>
+              </div>
+            </dl>
+
+            <!-- Prev / Next Quick Showcase Navigation -->
+            <div class="grid grid-cols-2 gap-gutter-sm pt-2 border-t border-outline-variant">
+              <a id="prev-menu-link" href="./detail.html" class="ripple-host flex items-center justify-start gap-1.5 rounded-full border border-outline hover:border-primary hover:bg-surface-container-low px-gutter-md py-2 font-label text-label-md text-on-surface transition-colors">
+                <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">chevron_left</span>
+                <span class="truncate" data-i18n="prevMenu">Menu Sebelumnya</span>
+              </a>
+              <a id="next-menu-link" href="./detail.html" class="ripple-host flex items-center justify-end gap-1.5 rounded-full bg-primary hover:bg-on-primary-container text-on-primary px-gutter-md py-2 font-label text-label-md transition-colors">
+                <span class="truncate" data-i18n="nextMenu">Menu Selanjutnya</span>
+                <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">chevron_right</span>
+              </a>
+            </div>
+
+          </article>
+        </aside>
+
+      </section>
+
+      <!-- 3. Bottom Landscape Strip: Explore More Menu Brewing Videos -->
+      <section aria-label="Menu lainnya" class="detail-reveal flex flex-col gap-gutter-md pt-gutter-sm pb-gutter-lg border-t border-outline-variant">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface uppercase tracking-wide" data-i18n="relatedHeading">
+            Eksplorasi Video Menu Lainnya
+          </h2>
+          <a id="all-menu-link" href="./index.html" class="inline-flex items-center gap-1 font-label text-label-lg text-primary hover:underline">
+            <span data-i18n="backToMenu">Kembali ke Menu</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">grid_view</span>
+          </a>
+        </div>
+
+        <div id="related-menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <!-- Populated by detail.js -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="border-t border-outline-variant bg-surface">
+      <div class="w-full max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-body-md text-on-surface-variant">
+        <span data-i18n="footerOutlet">© 2026 Sembilan Arah Coffee • Outlet Yogyakarta</span>
+        <span class="font-mono text-mono-md text-on-surface-variant" data-i18n="footerHours">Buka Setiap Hari 07:00 – 22:00 WIB</span>
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>
