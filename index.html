@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Menu — Sembilan Arah Coffee</title>
+  <title>Menu — 9 Arah Coffee</title>
+  <link rel="icon" type="image/png" href="./assets/logo-9arah-icon.png">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -112,22 +113,20 @@
           </div>
         </div>
 
-        <!-- Center: Logo + SEMBILAN ARAH COFFEE -->
+        <!-- Center: Official 9 ARAH COFFEE Logo & Wordmark -->
         <div class="flex items-center justify-center">
-          <a id="header-brand-link" href="#top" class="flex items-center gap-gutter-sm shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
-            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="text-primary shrink-0 transition-transform duration-300 group-hover:rotate-45">
-              <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-width="1.5"></circle>
-              <path d="M18 4L20.4 15.6L32 18L20.4 20.4L18 32L15.6 20.4L4 18L15.6 15.6L18 4Z" fill="currentColor"></path>
-              <path d="M9.2 9.2L16.3 14.8L18 18L14.8 16.3L9.2 9.2Z" fill="currentColor" opacity="0.45"></path>
-              <path d="M26.8 9.2L21.2 16.3L18 18L19.7 14.8L26.8 9.2Z" fill="currentColor" opacity="0.45"></path>
-              <path d="M26.8 26.8L19.7 21.2L18 18L21.2 19.7L26.8 26.8Z" fill="currentColor" opacity="0.45"></path>
-              <path d="M9.2 26.8L14.8 19.7L18 18L16.3 21.2L9.2 26.8Z" fill="currentColor" opacity="0.45"></path>
-              <circle cx="18" cy="18" r="2.2" fill="#FFFFFF"></circle>
-            </svg>
-            <div class="flex flex-col leading-none">
-              <span class="font-headline text-label-md text-primary tracking-wider uppercase">SEMBILAN ARAH</span>
-              <span class="font-headline text-label-sm text-on-surface tracking-widest uppercase mt-gutter-xs">COFFEE</span>
-            </div>
+          <a id="header-brand-link" href="#top" aria-label="9 Arah Coffee" class="flex items-center gap-2.5 sm:gap-3 shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm py-0.5">
+            <img
+              src="./assets/logo-9arah-icon.png"
+              alt=""
+              aria-hidden="true"
+              class="h-11 sm:h-12 w-auto object-contain shrink-0 transition-transform duration-500 ease-out group-hover:rotate-45"
+            >
+            <img
+              src="./assets/logo-9arah-wordmark.png"
+              alt="9 Arah Coffee"
+              class="h-9 sm:h-10 w-auto object-contain shrink-0"
+            >
           </a>
         </div>
 
@@ -148,47 +147,124 @@
     <!-- ==================== VIEW 1: PURE MENU SHOWCASE ==================== -->
     <main id="menu-view" class="flex-1 w-full max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
 
-      <!-- Animated OUR MENU Hero Banner -->
+      <!-- Upgraded Cinematic Animated OUR MENU Hero Banner -->
       <section aria-label="Banner menu Sembilan Arah Coffee">
-        <div class="hero-banner relative w-full h-44 sm:h-52 md:h-56 rounded-lg overflow-hidden bg-gradient-to-br from-[#2F1502] via-[#1E4635] to-[#1E1B16] shadow-[0_12px_32px_rgba(30,27,22,0.14)]">
-          <!-- Slow Ken Burns animated background photo -->
-          <img
-            src="https://assets.mixkit.co/videos/4992/4992-thumb-720-0.jpg"
-            alt="Cangkir kopi spesialti dan biji kopi sangrai Sembilan Arah Coffee"
-            onerror="this.style.display='none'"
-            class="hero-bg-motion absolute inset-0 w-full h-full object-cover object-center"
+        <div id="hero-banner" class="hero-banner relative w-full min-h-[220px] sm:min-h-[248px] md:h-64 rounded-xl overflow-hidden bg-[#121D18] border border-outline-variant/40 shadow-[0_18px_44px_rgba(30,70,53,0.18)]">
+          <!-- Ambient Muted Looping Coffee-Making Video Backdrop -->
+          <video
+            id="hero-ambient-video"
+            class="hero-video-bg absolute inset-0 w-full h-full object-cover object-center"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            poster="https://assets.mixkit.co/videos/4992/4992-thumb-720-0.jpg"
           >
+            <source src="./assets/videos/americano.mp4" type="video/mp4">
+          </video>
 
-          <!-- Warm dark gradient & animated shimmer overlay -->
-          <div class="absolute inset-0 bg-gradient-to-r from-[#1E1B16]/82 via-[#1E1B16]/60 to-[#1E4635]/55"></div>
+          <!-- Layered Editorial Color-Grading Vignette -->
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0F241B]/92 via-[#192820]/76 to-[#2A190E]/72"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#12100D]/70 via-transparent to-[#0F241B]/30"></div>
+
+          <!-- Drifting Ambient Glow Orbs -->
+          <div class="hero-orb hero-orb-1 pointer-events-none" aria-hidden="true"></div>
+          <div class="hero-orb hero-orb-2 pointer-events-none" aria-hidden="true"></div>
+
+          <!-- Interactive Cursor Spotlight + Subtle Shimmer -->
+          <div class="hero-spotlight pointer-events-none absolute inset-0" aria-hidden="true"></div>
           <div class="hero-shimmer pointer-events-none absolute inset-0" aria-hidden="true"></div>
 
-          <!-- Animated rising coffee aroma steam wisps -->
-          <svg class="hero-steam-layer pointer-events-none absolute inset-0 w-full h-full opacity-35" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
-            <path class="steam-wisp steam-wisp-1" d="M220 260 C200 200, 260 140, 225 75 C205 35, 240 10, 225 -10" fill="none" stroke="#F4EDE4" stroke-width="2.5" stroke-linecap="round" />
-            <path class="steam-wisp steam-wisp-2" d="M600 260 C625 190, 575 130, 610 65 C630 28, 590 5, 608 -10" fill="none" stroke="#C0ECD5" stroke-width="2" stroke-linecap="round" />
-            <path class="steam-wisp steam-wisp-3" d="M980 260 C955 195, 1015 135, 980 70 C962 32, 998 8, 982 -10" fill="none" stroke="#F4EDE4" stroke-width="2.5" stroke-linecap="round" />
+          <!-- Delicate Rising Aroma Steam Lines -->
+          <svg class="hero-steam-layer pointer-events-none absolute inset-0 w-full h-full opacity-30" viewBox="0 0 1200 280" preserveAspectRatio="none" aria-hidden="true">
+            <path class="steam-wisp steam-wisp-1" d="M180 280 C160 210, 220 150, 185 80 C165 40, 200 10, 185 -15" fill="none" stroke="#F4EDE4" stroke-width="2" stroke-linecap="round" />
+            <path class="steam-wisp steam-wisp-2" d="M540 280 C565 205, 515 140, 550 70 C570 30, 530 5, 548 -15" fill="none" stroke="#C0ECD5" stroke-width="1.8" stroke-linecap="round" />
+            <path class="steam-wisp steam-wisp-3" d="M900 280 C880 210, 935 145, 902 75 C885 35, 920 8, 905 -15" fill="none" stroke="#F4EDE4" stroke-width="2" stroke-linecap="round" />
           </svg>
 
-          <!-- Floating decorative rotating compass watermark -->
-          <svg class="hero-compass-spin pointer-events-none hidden sm:block absolute -right-10 -bottom-10 w-44 h-44 text-primary-container/15" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-width="0.9"></circle>
-            <path d="M18 3L20.6 15.4L33 18L20.6 20.6L18 33L15.4 20.6L3 18L15.4 15.4L18 3Z" fill="currentColor"></path>
-          </svg>
-          <svg class="hero-compass-spin-reverse pointer-events-none hidden md:block absolute -left-8 -top-8 w-36 h-36 text-surface-container/12" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-width="0.9"></circle>
-            <path d="M18 3L20.6 15.4L33 18L20.6 20.6L18 33L15.4 20.6L3 18L15.4 15.4L18 3Z" fill="currentColor"></path>
-          </svg>
+          <!-- Slowly Rotating Official 9 Arah Compass Emblem Watermark -->
+          <img
+            src="./assets/logo-9arah-icon-light.png"
+            alt=""
+            aria-hidden="true"
+            class="hero-compass-spin pointer-events-none hidden sm:block absolute -left-14 -bottom-16 w-56 h-56 object-contain opacity-20 select-none"
+          >
 
-          <!-- Animated Foreground Copy -->
-          <div class="relative z-10 h-full flex flex-col items-center justify-center px-gutter-lg gap-2 text-center">
-            <h1 id="hero-title" class="hero-title-animated font-display text-display-lg-mobile md:text-display-lg text-on-primary tracking-wider uppercase drop-shadow-sm" data-i18n="heroTitle">
-              OUR MENU
-            </h1>
+          <!-- Foreground Editorial Landscape Layout -->
+          <div class="relative z-10 h-full px-gutter-lg sm:px-gutter-xl lg:px-10 py-gutter-lg flex flex-col md:flex-row items-center justify-between gap-gutter-lg">
 
-            <p id="hero-subtitle" class="hero-stagger font-body text-body-md md:text-body-lg text-on-primary/90 max-w-2xl" data-i18n="heroSubtitle">
-              Pilih salah satu menu kopi atau pastry untuk melihat detail racikan beserta video proses pembuatannya.
-            </p>
+            <!-- Left Editorial Copy Block -->
+            <div class="flex flex-col items-center md:items-start text-center md:text-left max-w-2xl gap-2.5">
+              <!-- Animated Accent Hairline + Subtle Eyebrow -->
+              <div class="hero-stagger flex items-center gap-3">
+                <span class="hero-accent-line block h-[2px] w-10 rounded-full bg-gradient-to-r from-primary-container to-secondary-container"></span>
+                <span class="font-mono text-label-sm tracking-[0.22em] uppercase text-primary-container/90" data-i18n="heroEyebrow">
+                  9 ARAH COFFEE • CRAFT
+                </span>
+              </div>
+
+              <!-- Animated Display Headline -->
+              <h1 id="hero-title" class="hero-title-animated font-display text-display-lg-mobile md:text-display-lg text-on-primary tracking-wider uppercase drop-shadow-sm" data-i18n="heroTitle">
+                OUR MENU
+              </h1>
+
+              <!-- Editorial Subtitle -->
+              <p id="hero-subtitle" class="hero-stagger font-body text-body-md md:text-body-lg text-surface-container/90 max-w-xl leading-relaxed" data-i18n="heroSubtitle">
+                Pilih salah satu menu kopi atau pastry untuk melihat detail racikan beserta video proses pembuatannya.
+              </p>
+
+              <!-- Minimal Highlight Strip -->
+              <div class="hero-stagger flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-1.5 pt-1 text-label-md text-primary-container/90">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-title-md text-primary-container" aria-hidden="true">local_cafe</span>
+                  <span data-i18n="heroStatMenu">22 Menu Pilihan</span>
+                </span>
+                <span class="text-white/25" aria-hidden="true">•</span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-title-md text-primary-container" aria-hidden="true">slow_motion_video</span>
+                  <span data-i18n="heroStatVideo">Video Proses 16:9</span>
+                </span>
+                <span class="text-white/25 hidden sm:inline" aria-hidden="true">•</span>
+                <span class="hidden sm:inline-flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-title-md text-primary-container" aria-hidden="true">volume_up</span>
+                  <span data-i18n="heroStatAudio">Audio Aktif</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Right Interactive Floating Glass Featured Card (Landscape Accent) -->
+            <button
+              id="hero-featured-btn"
+              type="button"
+              class="hero-float-card group hidden md:flex items-center gap-4 rounded-xl bg-white/10 hover:bg-white/16 backdrop-blur-md border border-white/20 hover:border-primary-container/50 p-3.5 pr-5 text-left transition-all duration-300 shadow-[0_14px_32px_rgba(0,0,0,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container shrink-0"
+            >
+              <div class="relative w-20 h-20 rounded-lg overflow-hidden bg-surface-container shrink-0 ring-1 ring-white/20">
+                <img
+                  src="./assets/iced-americano.png"
+                  alt="Iced Americano"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                >
+                <span class="hero-play-pulse absolute inset-0 flex items-center justify-center bg-[#0F241B]/35 group-hover:bg-[#1E4635]/55 transition-colors">
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary shadow-md transition-transform duration-300 group-hover:scale-110">
+                    <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">play_arrow</span>
+                  </span>
+                </span>
+              </div>
+              <div class="flex flex-col gap-0.5 min-w-[140px]">
+                <span class="font-mono text-label-sm uppercase tracking-wider text-primary-container" data-i18n="heroFeaturedTag">
+                  SIGNATURE POUR
+                </span>
+                <span class="font-title text-title-md font-bold text-on-primary group-hover:text-primary-container transition-colors">
+                  Iced Americano
+                </span>
+                <span class="inline-flex items-center gap-1 font-label text-label-sm text-white/80 mt-0.5">
+                  <span data-i18n="heroFeaturedCta">Tonton Pembuatan</span>
+                  <span class="material-symbols-outlined text-label-md transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+                </span>
+              </div>
+            </button>
+
           </div>
         </div>
       </section>
@@ -275,7 +351,7 @@
               </div>
             </div>
 
-            <!-- 16:9 Landscape Video Viewport (Single shared video with audio) -->
+            <!-- 16:9 Landscape Video Viewport (Tailored per menu item with audio) -->
             <div id="video-stage" class="relative w-full aspect-video bg-[#12100D] overflow-hidden">
               <video
                 id="brewing-video"
@@ -284,10 +360,8 @@
                 loop
                 playsinline
                 preload="auto"
-                poster="./assets/coffee-making-poster.jpg"
-              >
-                <source src="./assets/coffee-making.mp4" type="video/mp4">
-              </video>
+                src="./assets/videos/americano.mp4"
+              ></video>
             </div>
 
             <!-- Quick Landscape Video Controls Strip -->

@@ -64,30 +64,92 @@ body {
 }
 
 /* ==================== OUR MENU HERO BANNER ANIMATIONS ==================== */
-@keyframes heroKenBurns {
+.hero-banner {
+  --mx: 50%;
+  --my: 50%;
+}
+
+@keyframes heroVideoDrift {
   0% {
-    transform: scale(1.0) translate3d(0, 0, 0);
+    transform: scale(1.04) translate3d(0, 0, 0);
   }
   50% {
-    transform: scale(1.1) translate3d(-1.5%, -1.2%, 0);
+    transform: scale(1.12) translate3d(-1.2%, -1%, 0);
   }
   100% {
-    transform: scale(1.0) translate3d(0, 0, 0);
+    transform: scale(1.04) translate3d(0, 0, 0);
   }
 }
 
-.hero-bg-motion {
-  animation: heroKenBurns 22s ease-in-out infinite;
+.hero-video-bg {
+  opacity: 0.58;
+  filter: saturate(1.08) contrast(1.04);
+  animation: heroVideoDrift 24s ease-in-out infinite;
   will-change: transform;
+}
+
+.hero-spotlight {
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    rgba(192, 236, 213, 0.16),
+    rgba(244, 237, 228, 0.04) 45%,
+    transparent 72%
+  );
+  transition: opacity 250ms ease;
+}
+
+@keyframes heroOrbFloat1 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(42px, -22px, 0) scale(1.15);
+  }
+}
+
+@keyframes heroOrbFloat2 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-38px, 18px, 0) scale(1.12);
+  }
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(56px);
+  will-change: transform;
+}
+
+.hero-orb-1 {
+  width: 260px;
+  height: 260px;
+  left: 8%;
+  top: -70px;
+  background: rgba(192, 236, 213, 0.22);
+  animation: heroOrbFloat1 12s ease-in-out infinite;
+}
+
+.hero-orb-2 {
+  width: 280px;
+  height: 280px;
+  right: 10%;
+  bottom: -95px;
+  background: rgba(173, 108, 60, 0.28);
+  animation: heroOrbFloat2 14s ease-in-out infinite;
 }
 
 @keyframes heroShimmerSweep {
   0% {
-    transform: translateX(-100%) skewX(-18deg);
+    transform: translateX(-120%) skewX(-18deg);
   }
-  45%,
+  40%,
   100% {
-    transform: translateX(220%) skewX(-18deg);
+    transform: translateX(240%) skewX(-18deg);
   }
 }
 
@@ -96,15 +158,35 @@ body {
   position: absolute;
   top: 0;
   left: 0;
-  width: 45%;
+  width: 38%;
   height: 100%;
   background: linear-gradient(
     90deg,
     rgba(255, 255, 255, 0) 0%,
-    rgba(244, 237, 228, 0.14) 50%,
+    rgba(244, 237, 228, 0.13) 50%,
     rgba(255, 255, 255, 0) 100%
   );
-  animation: heroShimmerSweep 7.5s ease-in-out infinite;
+  animation: heroShimmerSweep 8s ease-in-out infinite;
+}
+
+@keyframes heroFloatCardBob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.hero-float-card {
+  animation: heroFloatCardBob 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-float-card:hover {
+  animation-play-state: paused;
+  transform: translateY(-3px) scale(1.02);
 }
 
 @keyframes steamFloat {
@@ -151,27 +233,7 @@ body {
 }
 
 .hero-compass-spin {
-  animation: compassSlowSpin 38s linear infinite;
-}
-
-.hero-compass-spin-reverse {
-  animation: compassSlowSpin 48s linear infinite reverse;
-}
-
-@keyframes pingSoft {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.45);
-    opacity: 0.45;
-  }
-}
-
-.animate-ping-slow {
-  animation: pingSoft 2.2s ease-in-out infinite;
+  animation: compassSlowSpin 42s linear infinite;
 }
 
 /* ==================== LIVE AUDIO EQUALIZER BARS ==================== */

@@ -16,25 +16,93 @@
     hero: 'https://assets.mixkit.co/videos/4992/4992-thumb-720-0.jpg',
   };
 
-  // --- Single Shared 16:9 Landscape Coffee-Making Video (with Audio) ---
-  var SHARED_VIDEO = {
-    url: './assets/coffee-making.mp4',
-    poster: './assets/coffee-making-poster.jpg',
-  };
-
+  // --- Tailored 16:9 Landscape Preparation Videos (with Stereo Audio) ---
   var VIDEOS = {
-    espressoPull: SHARED_VIDEO,
-    tampingEspresso: SHARED_VIDEO,
-    pouringCoffee: SHARED_VIDEO,
-    frothingMilk: SHARED_VIDEO,
-    cappuccinoPour: SHARED_VIDEO,
-    cappuccinoClose: SHARED_VIDEO,
-    servingBarista: SHARED_VIDEO,
-    fillingWhiteCup: SHARED_VIDEO,
-    steamingMug: SHARED_VIDEO,
-    coffeeBeansCup: SHARED_VIDEO,
-    freshPastry: SHARED_VIDEO,
-    bakeryDisplay: SHARED_VIDEO,
+    americano: {
+      url: './assets/videos/americano.mp4',
+      poster: 'https://assets.mixkit.co/videos/43941/43941-thumb-720-0.jpg',
+    },
+    hotAmericano: {
+      url: './assets/videos/hot-americano.mp4',
+      poster: 'https://assets.mixkit.co/videos/808/808-thumb-720-0.jpg',
+    },
+    latte: {
+      url: './assets/videos/latte.mp4',
+      poster: 'https://assets.mixkit.co/videos/3574/3574-thumb-720-0.jpg',
+    },
+    cappuccino: {
+      url: './assets/videos/cappuccino.mp4',
+      poster: 'https://assets.mixkit.co/videos/41859/41859-thumb-720-0.jpg',
+    },
+    manualBrew: {
+      url: './assets/videos/manual-brew.mp4',
+      poster: 'https://assets.mixkit.co/videos/4992/4992-thumb-720-0.jpg',
+    },
+    signature: {
+      url: './assets/videos/signature.mp4',
+      poster: 'https://assets.mixkit.co/videos/3572/3572-thumb-720-0.jpg',
+    },
+    pastry: {
+      url: './assets/videos/pastry.mp4',
+      poster: 'https://assets.mixkit.co/videos/29330/29330-thumb-720-0.jpg',
+    },
+    juniorMilk: {
+      url: './assets/videos/junior-milk.mp4',
+      poster: 'https://assets.mixkit.co/videos/20032/20032-thumb-720-0.jpg',
+    },
+    blended: {
+      url: './assets/videos/blended.mp4',
+      poster: 'https://assets.mixkit.co/videos/41858/41858-thumb-720-0.jpg',
+    },
+    // Backwards-compatible aliases mapped to their exact product preparation video
+    espressoPull: {
+      url: './assets/videos/americano.mp4',
+      poster: 'https://assets.mixkit.co/videos/43941/43941-thumb-720-0.jpg',
+    },
+    pouringCoffee: {
+      url: './assets/videos/hot-americano.mp4',
+      poster: 'https://assets.mixkit.co/videos/808/808-thumb-720-0.jpg',
+    },
+    tampingEspresso: {
+      url: './assets/videos/americano.mp4',
+      poster: 'https://assets.mixkit.co/videos/3572/3572-thumb-720-0.jpg',
+    },
+    steamingMug: {
+      url: './assets/videos/hot-americano.mp4',
+      poster: 'https://assets.mixkit.co/videos/808/808-thumb-720-0.jpg',
+    },
+    servingBarista: {
+      url: './assets/videos/latte.mp4',
+      poster: 'https://assets.mixkit.co/videos/3574/3574-thumb-720-0.jpg',
+    },
+    fillingWhiteCup: {
+      url: './assets/videos/latte.mp4',
+      poster: 'https://assets.mixkit.co/videos/236/236-thumb-720-0.jpg',
+    },
+    cappuccinoPour: {
+      url: './assets/videos/cappuccino.mp4',
+      poster: 'https://assets.mixkit.co/videos/41859/41859-thumb-720-0.jpg',
+    },
+    frothingMilk: {
+      url: './assets/videos/cappuccino.mp4',
+      poster: 'https://assets.mixkit.co/videos/3576/3576-thumb-720-0.jpg',
+    },
+    coffeeBeansCup: {
+      url: './assets/videos/manual-brew.mp4',
+      poster: 'https://assets.mixkit.co/videos/4992/4992-thumb-720-0.jpg',
+    },
+    cappuccinoClose: {
+      url: './assets/videos/blended.mp4',
+      poster: 'https://assets.mixkit.co/videos/41858/41858-thumb-720-0.jpg',
+    },
+    freshPastry: {
+      url: './assets/videos/pastry.mp4',
+      poster: 'https://assets.mixkit.co/videos/29330/29330-thumb-720-0.jpg',
+    },
+    bakeryDisplay: {
+      url: './assets/videos/pastry.mp4',
+      poster: 'https://assets.mixkit.co/videos/21927/21927-thumb-720-0.jpg',
+    },
   };
 
   var FALLBACK_SVG =
@@ -47,6 +115,8 @@
         '<circle cx="64" cy="68" r="10" fill="#1E4635" opacity="0.4"/>' +
         '</svg>'
     );
+
+  var ALL_CATEGORY_KEY = '__ALL__';
 
   var CATEGORIES = [
     'Americano Series',
@@ -366,7 +436,7 @@
         'Kopi single origin Flores Manggarai yang direndam perlahan dalam air dingin selama 16 jam penuh, lalu disaring dua kali menggunakan filter kertas untuk menghasilkan karakter lembut, rendah asam, dan manis alami.',
       longDescEn:
         'Flores Manggarai single origin steeped slowly in cold filtered water for 16 full hours, then double paper-filtered for a syrupy, low-acid, naturally sweet cold brew.',
-      video: VIDEOS.pouringCoffee,
+      video: VIDEOS.manualBrew,
       brewMethod: '16-Hour Cold Immersion',
       brewMethodEn: '16-Hour Cold Immersion',
       servingTemp: 'Dingin / Iced',
@@ -466,7 +536,7 @@
         'Menu paling digemari di Sembilan Arah. Lapisan krim kocok dengan garam laut alami memberikan sentuhan gurih lembut yang kontras sempurna dengan manis karamel dan pekatnya espresso.',
       longDescEn:
         'Our most-loved customer creation. A cloud of whipped cream kissed with natural sea salt creates an irresistible savory-sweet contrast over smooth espresso milk.',
-      video: VIDEOS.cappuccinoClose,
+      video: VIDEOS.cappuccino,
       brewMethod: 'Espresso & Whipped Sea Salt Foam',
       brewMethodEn: 'Espresso & Whipped Sea Salt Foam',
       servingTemp: 'Dingin / Iced',
@@ -498,7 +568,7 @@
         'Terinspirasi dari kekayaan rasa tradisional Indonesia. Ekstrak daun pandan wangi segar dipadukan bersama gula aren organik, susu creamy, dan espresso menciptakan harmoni rasa Nusantara modern.',
       longDescEn:
         'Inspired by classic Indonesian flavors. Fresh fragrant pandan leaf infusion meets organic palm sugar, velvety milk, and specialty espresso for a modern Nusantara favorite.',
-      video: VIDEOS.frothingMilk,
+      video: VIDEOS.latte,
       brewMethod: 'Natural Pandan Infusion Latte',
       brewMethodEn: 'Natural Pandan Infusion Latte',
       servingTemp: 'Dingin / Iced',
@@ -598,7 +668,7 @@
         'Dirancang khusus bebas kafein menggunakan bubuk kakao pilihan dan susu segar murni. Teksturnya lembut dengan tingkat manis bersahabat agar nyaman dinikmati anak-anak maupun pencinta cokelat.',
       longDescEn:
         'Specially crafted caffeine-free with fine cocoa and pure fresh milk. Silky texture with gentle sweetness tailored for kids and chocolate lovers alike.',
-      video: VIDEOS.fillingWhiteCup,
+      video: VIDEOS.juniorMilk,
       brewMethod: 'Velvet Cocoa Whisking',
       brewMethodEn: 'Velvet Cocoa Whisking',
       servingTemp: 'Dingin / Hangat',
@@ -630,7 +700,7 @@
         'Potongan buah stroberi segar dimasak perlahan menjadi kompot alami tanpa pewarna buatan, lalu dipadukan dengan susu segar dingin yang lembut dan menyegarkan.',
       longDescEn:
         'Real strawberries slow-simmered into a natural fruit compote with zero artificial coloring, swirled with chilled fresh milk for a bright, wholesome treat.',
-      video: VIDEOS.frothingMilk,
+      video: VIDEOS.juniorMilk,
       brewMethod: 'House Berry Compote & Milk',
       brewMethodEn: 'House Berry Compote & Milk',
       servingTemp: 'Dingin / Iced',
@@ -664,7 +734,7 @@
         'Kreasi mocktail kopi andalan Sembilan Arah yang berkilau dan menyegarkan. Karbonasi tajam dari tonic water mengangkat karakter fruity dari espresso single origin serta kesegaran kulit jeruk nipis.',
       longDescEn:
         'Our sparkling signature coffee mocktail. Crisp tonic carbonation lifts the bright fruity notes of single-origin espresso, finished with fresh aromatic lime zest.',
-      video: VIDEOS.tampingEspresso,
+      video: VIDEOS.signature,
       brewMethod: 'Sparkling Coffee Mocktail',
       brewMethodEn: 'Sparkling Coffee Mocktail',
       servingTemp: 'Dingin / Sparkling',
@@ -696,7 +766,7 @@
         'Nostalgia jajanan pasar Nusantara dalam bentuk kopi spesialti modern. Menghadirkan wangi pandan alami, gurihnya krim kelapa, manis gula merah, serta taburan kelapa panggang renyah di atasnya.',
       longDescEn:
         'Nostalgic Indonesian street-sweet flavors reimagined as specialty coffee. Fragrant pandan, silky coconut cream, palm sugar, and crisp toasted coconut flakes over espresso.',
-      video: VIDEOS.cappuccinoPour,
+      video: VIDEOS.signature,
       brewMethod: 'Signature Layered Craft',
       brewMethodEn: 'Signature Layered Craft',
       servingTemp: 'Dingin / Iced',
@@ -762,7 +832,7 @@
         'Menggunakan bubuk teh hijau Uji Jepang ceremonial-grade yang dikocok terlebih dahulu sebelum di-blend bersama susu segar. Menghasilkan karakter umami yang bersih, lembut, dan menyegarkan.',
       longDescEn:
         'Made with authentic Japanese Uji green tea powder whisked cleanly before blending with fresh milk. Smooth, naturally umami, creamy, and refreshing.',
-      video: VIDEOS.servingBarista,
+      video: VIDEOS.blended,
       brewMethod: 'Whisked Matcha Ice Blend',
       brewMethodEn: 'Whisked Matcha Ice Blend',
       servingTemp: 'Ice Blended',
@@ -786,12 +856,19 @@
 
   var I18N = {
     id: {
+      allMenu: 'Semua Menu',
       navMenu: 'Menu',
       navShowcase: 'Tampilan Menu & Video',
       heroBadge: 'KATALOG MENU INTERAKTIF',
+      heroEyebrow: '9 ARAH COFFEE • CRAFT',
       heroTitle: 'OUR MENU',
       heroSubtitle:
         'Pilih salah satu menu kopi atau pastry untuk melihat detail racikan beserta video proses pembuatannya.',
+      heroStatMenu: '22 Menu Pilihan',
+      heroStatVideo: 'Video Proses 16:9',
+      heroStatAudio: 'Audio Aktif',
+      heroFeaturedTag: 'SIGNATURE POUR',
+      heroFeaturedCta: 'Tonton Pembuatan',
       searchPlaceholder: 'Cari menu kopi...',
       itemsAvailable: 'menu tersedia',
       watchProcess: 'Lihat Detail & Video',
@@ -818,12 +895,19 @@
       footerHours: 'Buka Setiap Hari 07:00 – 22:00 WIB',
     },
     en: {
+      allMenu: 'All Menu',
       navMenu: 'Menu',
       navShowcase: 'Menu & Brew Videos',
       heroBadge: 'INTERACTIVE MENU SHOWCASE',
+      heroEyebrow: '9 ARAH COFFEE • CRAFT',
       heroTitle: 'OUR MENU',
       heroSubtitle:
         'Select any coffee or pastry to explore its crafting details and watch the brewing process video.',
+      heroStatMenu: '22 Curated Items',
+      heroStatVideo: '16:9 Craft Videos',
+      heroStatAudio: 'Audio Enabled',
+      heroFeaturedTag: 'SIGNATURE POUR',
+      heroFeaturedCta: 'Watch Brewing',
       searchPlaceholder: 'Search coffee menu...',
       itemsAvailable: 'items available',
       watchProcess: 'View Details & Video',
@@ -883,6 +967,7 @@
     IMG: IMG,
     VIDEOS: VIDEOS,
     FALLBACK_SVG: FALLBACK_SVG,
+    ALL_CATEGORY_KEY: ALL_CATEGORY_KEY,
     CATEGORIES: CATEGORIES,
     MENU_ITEMS: MENU_ITEMS,
     I18N: I18N,

@@ -4,6 +4,7 @@
   var DATA = window.SEMBILAN_ARAH_DATA;
   if (!DATA) return;
 
+  var ALL_CATEGORY_KEY = DATA.ALL_CATEGORY_KEY || '__ALL__';
   var CATEGORIES = DATA.CATEGORIES;
   var MENU_ITEMS = DATA.MENU_ITEMS;
   var I18N = DATA.I18N;
@@ -32,7 +33,7 @@
     } catch (e) {
       // ignore
     }
-    return CATEGORIES[0];
+    return ALL_CATEGORY_KEY;
   }
 
   function getCoffeeIdFromHash() {
@@ -64,6 +65,7 @@
   var headerBrandLink = document.getElementById('header-brand-link');
   var headerDetailNav = document.getElementById('header-detail-nav');
   var videoEl = document.getElementById('brewing-video');
+  var heroAmbientVideo = document.getElementById('hero-ambient-video');
 
   // --- Micro-Interactions ---
   function spawnRipple(targetEl, clientX, clientY) {
@@ -134,7 +136,7 @@
       .join('');
 
     if (hasAnime()) {
-      window.anime.remove('.hero-banner, .hero-char, .hero-stagger');
+      window.anime.remove('.hero-banner, .hero-char, .hero-stagger, .hero-accent-line, .hero-float-card');
 
       window.anime
         .timeline({ easing: 'easeOutExpo' })
@@ -142,29 +144,68 @@
           targets: '.hero-banner',
           opacity: [0, 1],
           scale: [0.985, 1],
-          duration: 500,
+          duration: 520,
         })
         .add(
           {
-            targets: '.hero-stagger',
-            opacity: [0, 1],
-            translateY: [14, 0],
-            duration: 560,
-            delay: window.anime.stagger(90),
+            targets: '.hero-accent-line',
+            scaleX: [0, 1],
+            transformOrigin: ['0% 50%', '0% 50%'],
+            duration: 520,
           },
-          '-=320'
+          '-=340'
         )
         .add(
           {
             targets: '.hero-char',
             opacity: [0, 1],
-            translateY: [22, 0],
-            scale: [0.85, 1],
-            duration: 620,
-            delay: window.anime.stagger(42),
+            translateY: [26, 0],
+            scale: [0.88, 1],
+            duration: 640,
+            delay: window.anime.stagger(44),
           },
-          '-=480'
+          '-=420'
+        )
+        .add(
+          {
+            targets: '.hero-stagger',
+            opacity: [0, 1],
+            translateY: [14, 0],
+            duration: 540,
+            delay: window.anime.stagger(85),
+          },
+          '-=460'
+        )
+        .add(
+          {
+            targets: '.hero-float-card',
+            opacity: [0, 1],
+            translateX: [24, 0],
+            duration: 620,
+          },
+          '-=440'
         );
+    }
+  }
+
+  function initHeroInteractiveEffects() {
+    var banner = document.getElementById('hero-banner');
+    if (banner && !prefersReducedMotion) {
+      banner.addEventListener('pointermove', function (e) {
+        var rect = banner.getBoundingClientRect();
+        var x = ((e.clientX - rect.left) / rect.width) * 100;
+        var y = ((e.clientY - rect.top) / rect.height) * 100;
+        banner.style.setProperty('--mx', x.toFixed(1) + '%');
+        banner.style.setProperty('--my', y.toFixed(1) + '%');
+      });
+    }
+
+    var featuredBtn = document.getElementById('hero-featured-btn');
+    if (featuredBtn) {
+      featuredBtn.addEventListener('click', function () {
+        var featuredItem = DATA.getItemById('iced-americano');
+        openCoffeeDetail(featuredItem, true, true);
+      });
     }
   }
 
@@ -177,47 +218,54 @@
     desktopList.innerHTML = '';
     mobileList.innerHTML = '';
 
-    CATEGORIES.forEach(function (cat) {
-      var isActive = cat === state.category && !state.searchQuery.trim();
+    var allLabel = I18N[state.lang].allMenu || 'Semua Menu';
+    var categoryEntries = [{ key: ALL_CATEGORY_KEY, label: allLabel }].concat(
+      CATEGORIES.map(function (cat) {
+        return { key: cat, label: cat };
+      })
+    );
+
+    categoryEntries.forEach(function (entry) {
+      var isActive = entry.key === state.category && !state.searchQuery.trim();
 
       var li = document.createElement('li');
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.setAttribute('data-category', cat);
+      btn.setAttribute('data-category', entry.key);
       btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
       btn.className =
         'category-btn ripple-host w-full text-left py-gutter-sm px-gutter-sm rounded-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ' +
         (isActive
           ? 'font-title text-title-md font-bold text-primary bg-surface-container-low'
           : 'font-body text-body-lg text-on-surface-variant hover:text-primary');
-      btn.textContent = cat;
+      btn.textContent = entry.label;
       btn.addEventListener('click', function (e) {
         spawnRipple(btn, e.clientX, e.clientY);
-        selectCategory(cat, btn);
+        selectCategory(entry.key, btn);
       });
       li.appendChild(btn);
       desktopList.appendChild(li);
 
       var mBtn = document.createElement('button');
       mBtn.type = 'button';
-      mBtn.setAttribute('data-category', cat);
+      mBtn.setAttribute('data-category', entry.key);
       mBtn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
       mBtn.className =
         'category-pill ripple-host shrink-0 rounded-full px-gutter-md py-gutter-xs font-label text-label-md border transition-colors duration-state-change ease-state-change ' +
         (isActive
           ? 'bg-primary text-on-primary border-primary'
           : 'bg-surface text-on-surface-variant border-outline hover:border-primary');
-      mBtn.textContent = cat;
+      mBtn.textContent = entry.label;
       mBtn.addEventListener('click', function (e) {
         spawnRipple(mBtn, e.clientX, e.clientY);
-        selectCategory(cat, mBtn);
+        selectCategory(entry.key, mBtn);
       });
       mobileList.appendChild(mBtn);
     });
   }
 
-  function selectCategory(cat, clickedEl) {
-    state.category = cat;
+  function selectCategory(catKey, clickedEl) {
+    state.category = catKey;
     state.searchQuery = '';
     var searchInput = document.getElementById('menu-search');
     if (searchInput) searchInput.value = '';
@@ -227,7 +275,70 @@
     renderProducts(true);
   }
 
-  // --- Render Menu Cards (Instant Zero-Error Open into Landscape Video Detail View) ---
+  function createProductCard(item, dict) {
+    var card = document.createElement('a');
+    card.href = '#coffee/' + encodeURIComponent(item.id);
+    card.className =
+      'product-card ripple-host group h-full flex items-stretch gap-gutter-md rounded-md bg-surface p-gutter-sm border border-outline-variant/60 transition-all duration-state-change ease-state-change hover:bg-surface-container-low hover:border-primary/40 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+
+    var descText = state.lang === 'en' ? item.descEn : item.desc;
+    var servingText = state.lang === 'en' ? item.servingTempEn : item.servingTemp;
+
+    card.innerHTML =
+      '<div class="relative w-28 h-28 sm:w-32 sm:h-32 shrink-0 rounded-md bg-surface-container overflow-hidden flex items-center justify-center">' +
+      '<img src="' +
+      item.img +
+      '" alt="' +
+      item.name +
+      '" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105">' +
+      '<span class="video-thumb-badge absolute bottom-2 right-2 inline-flex items-center justify-center w-8 h-8 rounded-full bg-on-surface/75 text-on-primary backdrop-blur-xs shadow-sm transition-transform duration-200 group-hover:scale-110 group-hover:bg-primary" aria-hidden="true">' +
+      '<span class="material-symbols-outlined text-title-md" style="font-variation-settings: \'FILL\' 1;">play_arrow</span>' +
+      '</span>' +
+      '</div>' +
+      '<div class="flex-1 min-w-0 flex flex-col justify-between gap-gutter-xs py-0.5">' +
+      '<div>' +
+      '<h3 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors">' +
+      item.name +
+      '</h3>' +
+      '<div class="flex items-center gap-2 mt-0.5">' +
+      '<p class="font-label text-label-lg text-secondary tabular-nums">' +
+      formatRupiah(item.price) +
+      '</p>' +
+      '<span class="text-outline" aria-hidden="true">•</span>' +
+      '<span class="font-label text-label-sm text-on-surface-variant">' +
+      servingText +
+      '</span>' +
+      '</div>' +
+      '<p class="font-body text-body-md text-on-surface-variant text-pretty line-clamp-2 mt-1.5">' +
+      descText +
+      '</p>' +
+      '</div>' +
+      '<div class="pt-1 flex items-center gap-1 font-label text-label-md text-primary">' +
+      '<span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_display</span>' +
+      '<span>' +
+      dict.watchProcess +
+      '</span>' +
+      '<span class="material-symbols-outlined text-title-md transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>' +
+      '</div>' +
+      '</div>';
+
+    var imgEl = card.querySelector('img');
+    if (imgEl) {
+      imgEl.addEventListener('error', function () {
+        imgEl.src = FALLBACK_SVG;
+      });
+    }
+
+    card.addEventListener('click', function (e) {
+      e.preventDefault();
+      spawnRipple(card, e.clientX, e.clientY);
+      openCoffeeDetail(item, true, true);
+    });
+
+    return card;
+  }
+
+  // --- Render Menu Cards (Supports "Semua Menu" grouped scroll + per-category filter) ---
   function renderProducts(withAnimation) {
     var grid = document.getElementById('product-grid');
     var heading = document.getElementById('section-heading');
@@ -236,6 +347,8 @@
 
     var dict = I18N[state.lang];
     var query = state.searchQuery.trim().toLowerCase();
+    var isAllMode = !query && state.category === ALL_CATEGORY_KEY;
+
     var filtered = MENU_ITEMS.filter(function (item) {
       if (query) {
         return (
@@ -245,15 +358,18 @@
           item.category.toLowerCase().indexOf(query) !== -1
         );
       }
+      if (isAllMode) return true;
       return item.category === state.category;
     });
 
     if (heading) {
-      heading.textContent = query
-        ? state.lang === 'en'
-          ? 'SEARCH RESULTS'
-          : 'HASIL PENCARIAN'
-        : state.category.toUpperCase();
+      if (query) {
+        heading.textContent = state.lang === 'en' ? 'SEARCH RESULTS' : 'HASIL PENCARIAN';
+      } else if (isAllMode) {
+        heading.textContent = (dict.allMenu || 'SEMUA MENU').toUpperCase();
+      } else {
+        heading.textContent = state.category.toUpperCase();
+      }
     }
     if (countEl) {
       countEl.textContent = filtered.length + ' ' + dict.itemsAvailable;
@@ -275,76 +391,45 @@
       return;
     }
 
-    filtered.forEach(function (item) {
-      var card = document.createElement('a');
-      card.href = '#coffee/' + encodeURIComponent(item.id);
-      card.className =
-        'product-card ripple-host group h-full flex items-stretch gap-gutter-md rounded-md bg-surface p-gutter-sm border border-outline-variant/60 transition-all duration-state-change ease-state-change hover:bg-surface-container-low hover:border-primary/40 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
-
-      var descText = state.lang === 'en' ? item.descEn : item.desc;
-      var servingText = state.lang === 'en' ? item.servingTempEn : item.servingTemp;
-
-      card.innerHTML =
-        '<div class="relative w-28 h-28 sm:w-32 sm:h-32 shrink-0 rounded-md bg-surface-container overflow-hidden flex items-center justify-center">' +
-        '<img src="' +
-        item.img +
-        '" alt="' +
-        item.name +
-        '" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105">' +
-        '<span class="video-thumb-badge absolute bottom-2 right-2 inline-flex items-center justify-center w-8 h-8 rounded-full bg-on-surface/75 text-on-primary backdrop-blur-xs shadow-sm transition-transform duration-200 group-hover:scale-110 group-hover:bg-primary" aria-hidden="true">' +
-        '<span class="material-symbols-outlined text-title-md" style="font-variation-settings: \'FILL\' 1;">play_arrow</span>' +
-        '</span>' +
-        '</div>' +
-        '<div class="flex-1 min-w-0 flex flex-col justify-between gap-gutter-xs py-0.5">' +
-        '<div>' +
-        '<h3 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors">' +
-        item.name +
-        '</h3>' +
-        '<div class="flex items-center gap-2 mt-0.5">' +
-        '<p class="font-label text-label-lg text-secondary tabular-nums">' +
-        formatRupiah(item.price) +
-        '</p>' +
-        '<span class="text-outline" aria-hidden="true">•</span>' +
-        '<span class="font-label text-label-sm text-on-surface-variant">' +
-        servingText +
-        '</span>' +
-        '</div>' +
-        '<p class="font-body text-body-md text-on-surface-variant text-pretty line-clamp-2 mt-1.5">' +
-        descText +
-        '</p>' +
-        '</div>' +
-        '<div class="pt-1 flex items-center gap-1 font-label text-label-md text-primary">' +
-        '<span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_display</span>' +
-        '<span>' +
-        dict.watchProcess +
-        '</span>' +
-        '<span class="material-symbols-outlined text-title-md transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>' +
-        '</div>' +
-        '</div>';
-
-      var imgEl = card.querySelector('img');
-      if (imgEl) {
-        imgEl.addEventListener('error', function () {
-          imgEl.src = FALLBACK_SVG;
+    if (isAllMode) {
+      CATEGORIES.forEach(function (cat, groupIdx) {
+        var catItems = filtered.filter(function (it) {
+          return it.category === cat;
         });
-      }
+        if (catItems.length === 0) return;
 
-      card.addEventListener('click', function (e) {
-        e.preventDefault();
-        spawnRipple(card, e.clientX, e.clientY);
-        openCoffeeDetail(item, true, true);
+        var groupHeader = document.createElement('div');
+        groupHeader.className =
+          'col-span-full flex items-baseline justify-between gap-gutter-md border-b border-outline-variant/80 pb-2 ' +
+          (groupIdx === 0 ? 'pt-0' : 'pt-gutter-lg');
+        groupHeader.innerHTML =
+          '<h3 class="font-headline text-title-lg text-primary uppercase tracking-wide">' +
+          cat +
+          '</h3>' +
+          '<span class="font-label text-label-md text-on-surface-variant">' +
+          catItems.length +
+          ' ' +
+          dict.itemsAvailable +
+          '</span>';
+        grid.appendChild(groupHeader);
+
+        catItems.forEach(function (item) {
+          grid.appendChild(createProductCard(item, dict));
+        });
       });
-
-      grid.appendChild(card);
-    });
+    } else {
+      filtered.forEach(function (item) {
+        grid.appendChild(createProductCard(item, dict));
+      });
+    }
 
     if (withAnimation && hasAnime()) {
       window.anime({
         targets: '#product-grid .product-card',
         opacity: [0, 1],
         translateY: [14, 0],
-        duration: 340,
-        delay: window.anime.stagger(45),
+        duration: 320,
+        delay: window.anime.stagger(30, { start: 0 }),
         easing: 'easeOutCubic',
       });
     }
@@ -353,7 +438,6 @@
   // --- View Switching: Open Landscape Coffee Detail & Play Video WITH SOUND ---
   function openCoffeeDetail(item, fromUserGesture, updateHash) {
     state.activeItem = item;
-    state.category = item.category;
 
     if (updateHash) {
       var targetHash = '#coffee/' + encodeURIComponent(item.id);
@@ -361,6 +445,9 @@
         window.location.hash = targetHash;
       }
     }
+
+    // Pause ambient hero video while viewing detail video
+    if (heroAmbientVideo) heroAmbientVideo.pause();
 
     // Switch Views (keep centered Sembilan Arah Coffee logo always visible)
     if (menuView) menuView.classList.add('hidden');
@@ -370,9 +457,21 @@
     renderDetailContent();
     window.scrollTo({ top: 0, behavior: 'instant' });
 
-    // Start single landscape video WITH SOUND immediately when triggered by click
+    // Load & play tailored landscape video for this specific menu item WITH SOUND
     if (videoEl) {
-      videoEl.currentTime = 0;
+      var videoObj = item.video || {};
+      var targetUrl = videoObj.url || './assets/videos/americano.mp4';
+      var targetPoster = videoObj.poster || item.img || '';
+
+      videoEl.pause();
+      if (targetPoster) videoEl.poster = targetPoster;
+      if (videoEl.getAttribute('src') !== targetUrl) {
+        videoEl.setAttribute('src', targetUrl);
+        videoEl.load();
+      } else {
+        videoEl.currentTime = 0;
+      }
+
       videoEl.volume = 0.85;
       videoEl.muted = !fromUserGesture;
 
@@ -419,8 +518,11 @@
     if (detailView) detailView.classList.add('hidden');
     if (menuView) menuView.classList.remove('hidden');
     if (headerDetailNav) headerDetailNav.classList.add('hidden');
+    if (heroAmbientVideo && !prefersReducedMotion) {
+      heroAmbientVideo.play().catch(function () {});
+    }
 
-    document.title = 'Menu — Sembilan Arah Coffee';
+    document.title = 'Menu — 9 Arah Coffee';
     renderCategories();
     renderProducts(true);
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -458,7 +560,7 @@
     var isEn = state.lang === 'en';
     var dict = I18N[state.lang];
 
-    document.title = item.name + ' — Sembilan Arah Coffee';
+    document.title = item.name + ' — 9 Arah Coffee';
 
     var bcCat = document.getElementById('breadcrumb-category');
     var bcName = document.getElementById('breadcrumb-name');
@@ -642,6 +744,7 @@
     if (state.activeItem) {
       renderDetailContent();
     } else {
+      renderCategories();
       renderProducts(false);
     }
   }
@@ -776,6 +879,7 @@
     renderCategories();
     applyLanguage(state.lang);
     initEvents();
+    initHeroInteractiveEffects();
 
     var initialId = getCoffeeIdFromHash();
     if (initialId) {
